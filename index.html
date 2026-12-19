@@ -3,12 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mon site web</title>
+  <meta name="description" content="Portfolio de Harouna Lamido Abdoul Karim : développement web fullstack, data science et IA, cybersécurité.">
+  <title>Harouna Lamido Abdoul Karim | Développeur web, Data &amp; IA</title>
+
+  <!-- Applique le thème et la classe "js" AVANT l'affichage (évite un flash) -->
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+
   <link rel="stylesheet" href="styl.css">
+  <link rel="stylesheet" href="styl-accueil.css">
+  <script defer src="script.js"></script>
 </head>
-<body>
+<body class="accueil">
   <header>
-    <nav>
+    <nav aria-label="Navigation principale">
       <ul class="menu-nav">
         <li><a href="index.html">Accueil</a></li>
         <li><a href="CV.html">À propos de moi</a></li>
@@ -17,40 +31,47 @@
         <li><a href="Compétences.html">Compétences</a></li>
         <li><a href="Agenda.html">Mon agenda</a></li>
         <li><a href="Contact.html">Contact</a></li>
+        <li><button type="button" id="theme" class="theme-btn" aria-label="Changer de thème">🌙</button></li>
       </ul>
     </nav>
   </header>
 
-   <main>
- <section id="introduction" class="sects">
- <h1>Bienvenue sur mon site</h1>
- <p>Je suis Harouna Lamido Abdoul Karim, développeur web fullstack, chercheur en data
- &IA. Je suis également passionné par le domaine de la cybersécurité.</p>
- <img src="imagesiteweb.jpg" alt="Photo de profil" id="mon-image">
- </section>
- <section id="services" class="sects">
- <h2 id="titre">Services Offerts</h2>
- <div class="deves">
- <article class="service">
-  <h3 class="titres">Développement Web</h3>
-  <p class="parag">Création de sites web adaptés aux besoins des clients.</p>
-  </article>
-  <article class="service">
-  <h3 class="titres">Data Science & IA</h3>
-  <p class="parag">Analyse de données,création de solutions basées sur l'IA.</p>
-  </article>
-  <article class="service">
-  <h3 class="titres">Cybersécurité</h3>
-  <p class="parag">Mise en place de stratégies de sécurité pour protéger les données sensibles.</p>
-  </article>
-  </div>
-  </section>
+  <main>
+    <section id="introduction" class="sects">
+      <div class="intro-texte">
+        <h1>Bienvenue sur mon site</h1>
+        <p class="accroche"><span id="metier">développeur web fullstack</span><span class="curseur" aria-hidden="true">|</span></p>
+        <p>Je suis Harouna Lamido Abdoul Karim, développeur web fullstack, chercheur en data
+        &amp; IA. Je suis également passionné par le domaine de la cybersécurité.</p>
+        <div class="actions">
+          <a class="bouton" href="Portfolio.html">Voir mes projets</a>
+          <a class="bouton bouton-sec" href="Contact.html">Me contacter</a>
+        </div>
+      </div>
+      <img src="imagesiteweb.jpg" alt="Photo de profil" id="mon-image" width="280" height="280">
+    </section>
+
+    <section id="services" class="sects reveal">
+      <h2 id="titre">Services offerts</h2>
+      <div class="deves">
+        <article class="service reveal">
+          <h3 class="titres">Développement Web</h3>
+          <p class="parag">Création de sites web adaptés aux besoins des clients.</p>
+        </article>
+        <article class="service reveal">
+          <h3 class="titres">Data Science &amp; IA</h3>
+          <p class="parag">Analyse de données, création de solutions basées sur l'IA.</p>
+        </article>
+        <article class="service reveal">
+          <h3 class="titres">Cybersécurité</h3>
+          <p class="parag">Mise en place de stratégies de sécurité pour protéger les données sensibles.</p>
+        </article>
+      </div>
+    </section>
   </main>
+
   <footer>
-  <p>&copy; 2023 Votre Nom. Tous droits réservés.</p>
+    <p>&copy; <span id="annee">2026</span> Harouna Lamido Abdoul Karim. Tous droits réservés.</p>
   </footer>
 </body>
 </html>
-
-
-
