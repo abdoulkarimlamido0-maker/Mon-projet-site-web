@@ -1,4 +1,3 @@
-
 *{
     font-family:Arial, Helvetica, sans-serif;
 }
@@ -45,7 +44,8 @@ label{
 }
 .navi{
     background-color: rgba(0, 0, 0, 0.8);
-    width: 100%;
+    /* CORRIGÉ : "width: 100%" + marges + padding dépassait de l'écran (barre de défilement horizontale) */
+    box-sizing: border-box;
     padding: 15px;
     list-style-type: none;
     text-align: center;
@@ -53,7 +53,7 @@ label{
 }
 .liens{
     display: inline;
-    width: 18px;
+    /* CORRIGÉ : "width" n'a aucun effet sur un élément inline */
     font-weight: bold;
     color: white;
     text-decoration: none;
@@ -63,7 +63,8 @@ body {
 }
 nav{
   background-color: rgba(0, 0, 0, 0.8);
-  width: 100%;
+  /* CORRIGÉ : "width: 100%" supprimé (même problème de débordement) */
+  box-sizing: border-box;
   text-align: center;
   padding: 15px;
   margin: 20px;
@@ -79,19 +80,22 @@ nav ul li a, .liens {
   font-size: 18px;
   padding: 6px 12px;
 }
-nav ul.menu-nav li {
-  display: inline-block;
-  display: flexbox;
-}
+/* CORRIGÉ : la règle "nav ul.menu-nav li { display: inline-block; display: flexbox; }" est supprimée :
+   "flexbox" n'existe pas, et les <li> d'un conteneur flex sont déjà alignés par le conteneur */
+
 #introduction{
+    /* CORRIGÉ : le contenu (titre, texte, image) est empilé et centré avec Flexbox */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
     text-align: center;
     background-color: #305e99;
     color: #ffffff;
     padding: 50px;
 }
-#mon-image{
-    width: 180px;
-    height: 180px;
+#introduction p{
+    max-width: 700px;
 }
 .sects{
     margin: auto;
@@ -105,6 +109,7 @@ nav ul.menu-nav li {
     margin: 40px;
     font-size: 32px;
 }
+/* Ancien style des cartes, conservé pour les pages qui n'utilisent pas .deves */
 .service{
     background-color: #ffffff;
     border: 1px solid rgba(0, 0, 0, 0.1);
@@ -115,9 +120,7 @@ nav ul.menu-nav li {
     padding: 20px;
     float: left;    
 }
-.service{
-  display: inline-flexbox;
-}
+/* CORRIGÉ : "display: inline-flexbox" n'existe pas : règle supprimée */
 .titres{
   font-size: 24px;
   color: #ff9f19;
@@ -125,11 +128,11 @@ nav ul.menu-nav li {
 .parag{
   font-size: 16px;
   color: #333333;
-}parag{
-  color: #666666;
-  font-size: 16px;
-  padding: 1.6;
-  border: ;
+}
+/* CORRIGÉ : la règle "parag { ... padding: 1.6; border: ; }" était cassée
+   (point oublié devant "parag", valeurs sans unité, "border" vide) */
+.parag{
+  line-height: 1.6;
 }
 footer{
     background-color: #696969;
@@ -139,40 +142,57 @@ footer{
     font-size: 14px;
     margin: 20px;
 }
-.deves{
-    display: flexbox;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
 
-}
-/* Conteneur des services */
+/* ===== Conteneur des services (les deux anciens blocs .deves sont fusionnés) ===== */
 .deves {
-    display: flex;
-    flex-wrap: wrap; /* Permet de passer à la ligne suivante */
-    gap: 20px;
+    display: flex;           /* CORRIGÉ : "flexbox" n'existe pas, la valeur est "flex" */
+    flex-wrap: wrap;         /* passe à la ligne suivante quand il manque de la place */
+    gap: 20px;               /* l'espace entre les cartes est géré ici, pas par les marges */
     justify-content: center;
 }
 
-/* Chaque carte de service */
+/* ===== Cartes de service dans .deves ===== */
 .service {
-    flex: 1 1 300px; /* Prend au moins 300px, sinon passe à la ligne */
-    max-width: 100%; /* Ne dépasse jamais du téléphone */
+    max-width: 100%;
     padding: 15px;
     border: 1px solid #ddd;
 }
-#mon-image {
-    max-width: 100%;  /* S'adapte à la largeur du téléphone */
-    height: auto;     /* Garde les proportions */
-    display: block;
-    margin: 0 auto;   /* Centre l'image */
+.deves .service {
+    flex: 1 1 280px;         /* prend au moins 280px, sinon passe à la ligne */
+    box-sizing: border-box;
+    width: auto;             /* annule l'ancienne largeur fixe de 296px */
+    height: auto;            /* annule l'ancienne hauteur fixe de 200px (le texte débordait) */
+    min-height: 200px;
+    margin: 0;               /* annule l'ancienne marge : "gap" s'en occupe */
+    float: none;             /* "float" ne sert à rien sur un élément flex */
+    padding: 20px;
+    transition: transform 0.25s, box-shadow 0.25s;
 }
-/* Style par défaut pour le menu */
+.deves .service:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.15);
+}
+
+#mon-image {
+    width: 180px;            /* fusion des deux anciennes règles #mon-image */
+    max-width: 100%;         /* s'adapte à la largeur du téléphone */
+    height: auto;            /* garde les proportions */
+    display: block;
+    margin: 0 auto;          /* centre l'image */
+}
+
+/* ===== Menu ===== */
 .menu-nav {
     display: flex;
+    flex-wrap: wrap;         /* AJOUTÉ : le menu ne déborde plus sur écran étroit */
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px 20px;
     list-style: none;
     padding: 0;
-    justify-content: space-around;
+}
+nav .menu-nav a[aria-current="page"] {
+    border-bottom: 2px solid #ff9f19;   /* lien de la page courante */
 }
 
 /* Adaptation pour mobile */
@@ -187,5 +207,51 @@ footer{
     }
 }
 
-
-
+/* ===== AJOUTS : accueil dynamique ===== */
+.accroche {
+    color: #ff9f19;
+    font-weight: bold;
+    font-size: 22px;
+    min-height: 1.6em;
+}
+.curseur {
+    animation: clignote 1s steps(1) infinite;
+}
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+.bouton {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 6px;
+    background: #ff9f19;
+    color: #1c1c1c;
+    border: 2px solid #ff9f19;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+.bouton:hover { transform: translateY(-2px); }
+.bouton-sec {
+    background: transparent;
+    color: #ffffff;
+    border-color: #ffffff;
+}
+/* Apparition au défilement : seulement si JavaScript est actif (classe "js" sur <html>) */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s, transform 0.6s;
+}
+.js .reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+@keyframes clignote { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .curseur, .deves .service { animation: none; transition: none; }
+}
